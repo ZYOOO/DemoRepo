@@ -1,0 +1,11 @@
+{
+  "name": "meetingbrief",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "python3 -m http.server 4173 -d ."
+  }
+}
