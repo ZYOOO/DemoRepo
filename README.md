@@ -25,6 +25,7 @@ Open `http://localhost:4173` after starting the dev server.
 - Build command: `npm run build`
 - Output directory: `dist`
 - Static deployment ready: yes, no server process or API is required.
+- Cloudflare Workers static assets config: `wrangler.jsonc`
 - Expected preview URL: `https://<branch>.<project>.pages.dev`
 - Expected production URL: `https://<project>.pages.dev`
 
@@ -61,5 +62,6 @@ npm run build
 - Ready for static deployment.
 - Build command: `npm run build`
 - Output directory: `dist`
+- Workers static assets config: `wrangler.jsonc` points at `./dist`.
 - Expected preview URL: `https://<branch>.<project>.pages.dev`
 - Expected production URL: `https://<project>.pages.dev`
