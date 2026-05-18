@@ -40,7 +40,11 @@ export function sortRiskQueue(accounts: Account[]): Account[] {
     if (renewalDiff !== 0) return renewalDiff;
 
     // Then sort by ARR (higher first)
-    return b.arr - a.arr;
+    const arrDiff = b.arr - a.arr;
+    if (arrDiff !== 0) return arrDiff;
+
+    // Stable final tie-breaker for deterministic queues across runtimes.
+    return a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
   });
 }
 

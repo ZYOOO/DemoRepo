@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { calculateMetrics, sortRiskQueue, filterAccounts } from './metrics';
 import { mockAccounts } from './mockData';
-import type { Account } from './types';
 
 describe('metrics calculation', () => {
   test('calculates all metrics correctly from mock data', () => {
@@ -51,6 +50,16 @@ describe('risk queue sorting', () => {
     expect(sorted[5].healthStatus).toBe('Healthy');
     expect(sorted[6].healthStatus).toBe('Healthy');
     expect(sorted[7].healthStatus).toBe('Healthy');
+  });
+
+  test('uses account name and id as deterministic tie-breakers', () => {
+    const sorted = sortRiskQueue([
+      { ...mockAccounts[0], id: 'b', name: 'Atlas Labs', daysToRenewal: 30, arr: 100000 },
+      { ...mockAccounts[0], id: 'c', name: 'Beacon Co', daysToRenewal: 30, arr: 100000 },
+      { ...mockAccounts[0], id: 'a', name: 'Atlas Labs', daysToRenewal: 30, arr: 100000 },
+    ]);
+
+    expect(sorted.map(account => account.id)).toEqual(['a', 'b', 'c']);
   });
 });
 
