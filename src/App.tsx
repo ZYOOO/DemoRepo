@@ -26,19 +26,26 @@ function App() {
   }, [filteredAccounts]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <h1 className="text-2xl font-bold text-gray-900">Revenue Command Center</h1>
-          <p className="text-sm text-gray-500 mt-1">Customer health, risk, and expansion at a glance</p>
+    <div className="app-shell">
+      <header className="app-header">
+        <div className="page-container header-content">
+          <div>
+            <p className="eyebrow">Customer Success Dashboard</p>
+            <h1>Revenue Command Center</h1>
+          </div>
+          <p className="header-copy">Prioritize renewal risk, expansion signals, and owner accountability for today's account actions.</p>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="page-container main-grid">
         <SummaryMetrics metrics={metrics} />
         
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold text-gray-900">Risk Queue</h2>
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Today</p>
+            <h2>Risk Queue</h2>
+          </div>
+          <span className="queue-count">{sortedAccounts.length} accounts visible</span>
         </div>
 
         <Filters

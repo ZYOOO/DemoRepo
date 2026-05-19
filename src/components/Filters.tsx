@@ -17,13 +17,13 @@ export default function Filters({
   const statuses: (HealthStatus | 'All')[] = ['All', 'Healthy', 'Watch', 'Risk'];
 
   return (
-    <div className="flex flex-col md:flex-row gap-4 mb-6">
-      <div className="flex flex-col">
-        <label className="text-sm font-medium text-gray-700 mb-1">Segment</label>
+    <div className="filters" aria-label="Account filters">
+      <div className="filter-field">
+        <label htmlFor="segment-filter">Segment</label>
         <select
+          id="segment-filter"
           value={segmentFilter}
           onChange={(e) => setSegmentFilter(e.target.value as Segment | 'All')}
-          className="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
         >
           {segments.map((seg) => (
             <option key={seg} value={seg}>
@@ -33,12 +33,12 @@ export default function Filters({
         </select>
       </div>
 
-      <div className="flex flex-col">
-        <label className="text-sm font-medium text-gray-700 mb-1">Health Status</label>
+      <div className="filter-field">
+        <label htmlFor="status-filter">Health Status</label>
         <select
+          id="status-filter"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as HealthStatus | 'All')}
-          className="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
         >
           {statuses.map((status) => (
             <option key={status} value={status}>

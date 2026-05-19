@@ -34,17 +34,17 @@ describe('risk queue sorting', () => {
     expect(sorted[2].healthStatus).toBe('Risk');
     
     // Risk accounts sorted by days to renewal ascending, then ARR descending
-    expect(sorted[0].name).toBe('Eta Solutions'); // 35 days, $50k
-    expect(sorted[1].name).toBe('Acme Corp'); // 40 days, $120k
-    expect(sorted[2].name).toBe('Epsilon Enterprises'); // 55 days, $95k
+    expect(sorted[0].name).toBe('Eta Solutions'); // 15 days, $50k
+    expect(sorted[1].name).toBe('Acme Corp'); // 20 days, $120k
+    expect(sorted[2].name).toBe('Epsilon Enterprises'); // 35 days, $95k
     
     // Next should be Watch status
     expect(sorted[3].healthStatus).toBe('Watch');
     expect(sorted[4].healthStatus).toBe('Watch');
     
     // Watch sorted by days to renewal
-    expect(sorted[3].name).toBe('Gamma Startup'); // 75 days
-    expect(sorted[4].name).toBe('Delta Scale'); // 98 days
+    expect(sorted[3].name).toBe('Gamma Startup'); // 45 days
+    expect(sorted[4].name).toBe('Delta Scale'); // 91 days
     
     // Last should be Healthy status
     expect(sorted[5].healthStatus).toBe('Healthy');

@@ -10,27 +10,31 @@ export default function AccountList({ accounts, selectedAccount, setSelectedAcco
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'Healthy':
-        return 'bg-green-100 text-green-800';
+        return 'badge badge--healthy';
       case 'Watch':
-        return 'bg-yellow-100 text-yellow-800';
+        return 'badge badge--watch';
       case 'Risk':
-        return 'bg-red-100 text-red-800';
+        return 'badge badge--risk';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'badge';
     }
   };
 
   const getSegmentColor = (segment: string) => {
     switch (segment) {
       case 'Enterprise':
-        return 'bg-purple-100 text-purple-800';
+        return 'badge badge--enterprise';
       case 'Scale':
-        return 'bg-blue-100 text-blue-800';
+        return 'badge badge--scale';
       case 'Startup':
-        return 'bg-orange-100 text-orange-800';
+        return 'badge badge--startup';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'badge';
     }
+  };
+
+  const getHealthBarTone = (score: number) => {
+    return score >= 70 ? 'health-fill health-fill--healthy' : score >= 50 ? 'health-fill health-fill--watch' : 'health-fill health-fill--risk';
   };
 
   const formatCurrency = (value: number) => {
@@ -42,57 +46,63 @@ export default function AccountList({ accounts, selectedAccount, setSelectedAcco
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-8">
-      <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+    <section className="table-card" aria-label="Prioritized account risk queue">
+      <div className="table-scroll">
+        <table>
+          <thead>
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Account</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Segment</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Health</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ARR</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Renewal</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Owner</th>
+              <th>Account</th>
+              <th>Segment</th>
+              <th>Health</th>
+              <th>ARR</th>
+              <th>Renewal</th>
+              <th>Owner</th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody>
             {accounts.map((account) => (
               <tr
                 key={account.id}
                 onClick={() => setSelectedAccount(account)}
-                className={`cursor-pointer hover:bg-gray-50 ${selectedAccount?.id === account.id ? 'bg-blue-50' : ''}`}
+                className={selectedAccount?.id === account.id ? 'is-selected' : ''}
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setSelectedAccount(account);
+                  }
+                }}
               >
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="font-medium text-gray-900">{account.name}</div>
+                <td>
+                  <div className="account-name">{account.name}</div>
+                  <div className="account-subtext">{account.healthStatus === 'Risk' ? account.riskReason : account.recommendedAction}</div>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getSegmentColor(account.segment)}`}>
+                <td>
+                  <span className={getSegmentColor(account.segment)}>
                     {account.segment}
                   </span>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="flex items-center">
-                    <div className="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                <td>
+                  <div className="health-cell">
+                    <div className="health-track">
                       <div
-                        className={`h-2 rounded-full ${
-                          account.healthScore >= 70 ? 'bg-green-500' : account.healthScore >= 50 ? 'bg-yellow-500' : 'bg-red-500'
-                        }`}
+                        className={getHealthBarTone(account.healthScore)}
                         style={{ width: `${account.healthScore}%` }}
                       />
                     </div>
-                    <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(account.healthStatus)}`}>
+                    <span className={getStatusColor(account.healthStatus)}>
                       {account.healthScore}%
                     </span>
                   </div>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td className="numeric-cell">
                   {formatCurrency(account.arr)}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td>
                   <div>{account.renewalDate}</div>
-                  <div className="text-xs text-gray-500">{account.daysToRenewal} days</div>
+                  <div className="account-subtext">{account.daysToRenewal} days</div>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                <td>
                   {account.owner}
                 </td>
               </tr>
@@ -100,6 +110,6 @@ export default function AccountList({ accounts, selectedAccount, setSelectedAcco
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
   );
 }
